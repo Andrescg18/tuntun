@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="card card-body">
+    <h1 class="display-1 text-center">Django App</h1>
+    <p>
+        Django es un framework web de alto nivel basado en Python que fomenta el desarrollo rápido y un diseño limpio y pragmático. Desarrollado por desarrolladores experimentados, se encarga de gran parte de las complicaciones del desarrollo web, para que puedas concentrarte en escribir tu aplicación sin tener que reinventar la rueda. Es gratuito y de código abierto.
+    </p>
+
+    {% if not user.is_authenticated %}
+    <div class="text-center">
+        <a class="btn btn-secondary" href="{% url 'signin' %}">Login</a>
+        <a class="btn btn-dark" href="{% url 'inscripcion' %}">Inscripción</a>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <h2 class="py-3">Bienvenido, {{ user.username }}</h2>
+        <a class="btn btn-primary btn-lg" href="{% url 'tareas' %}">Ir a mis tareas</a>
+    </div>
+    {% endif %}
+</main>
+
+{% endblock %}

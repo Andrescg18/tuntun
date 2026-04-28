@@ -1,0 +1,15 @@
+*.py[cod]
+__pycache__/
+*.so
+db.sqlite3
+db.sqlite3-journal
+.python-version
+.venv
+venv/
+ENV/
+env/
+.env
+.vscode/
+.idea/
+.gemini/
+*.log
